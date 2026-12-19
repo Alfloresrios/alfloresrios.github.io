@@ -86,9 +86,110 @@
     videos.forEach(v => io.observe(v));
   }
 
+  // ── Títulos: palabra por palabra ─────────────────────────
+  const dividir = el => {
+    let w = 0;
+    const recorre = nodo => {
+      [...nodo.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(parte => {
+            if (!parte) return;
+            if (/^\s+$/.test(parte)) { frag.append(" "); return; }
+            const a = document.createElement("span"); a.className = "palabra";
+            const b = document.createElement("span"); b.textContent = parte; b.style.setProperty("--w", w++);
+            a.append(b); frag.append(a);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) recorre(n);
+      });
+    };
+    el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+    recorre(el);
+    el.classList.add("dividido");
+  };
+
+  if (!quieto) {
+    const h1 = document.querySelector(".tarjeta h1");
+    if (h1) { dividir(h1); requestAnimationFrame(() => setTimeout(() => h1.classList.add("listo"), 350)); }
+    document.querySelectorAll(".cabeza h2, .cierre h2").forEach(dividir);
+  }
+
+  // ── Escalonado en rejillas ───────────────────────────────
+  [".servicios", ".planes", ".rejilla", ".beneficios", ".faq", ".flujo", ".por-pieza ul"].forEach(sel => {
+    document.querySelectorAll(sel).forEach(g => [...g.children].forEach((c, i) => c.style.setProperty("--i", i)));
+  });
+
+  // ── Herramientas en marquesina ───────────────────────────
+  const herr = document.querySelector(".herramientas");
+  if (herr && !quieto) {
+    const marco = document.createElement("div"); marco.className = "marquesina";
+    const pista = document.createElement("div"); pista.className = "pista";
+    herr.replaceWith(marco); marco.append(pista);
+    const copia = herr.cloneNode(true); copia.setAttribute("aria-hidden", "true");
+    pista.append(herr, copia);
+  }
+
+  // ── Progreso de lectura y foto con paralaje ──────────────
+  const prog = document.querySelector(".progreso");
+  const foto = document.querySelector(".tarjeta-foto img");
+  let pend = false;
+  const alDesplazar = () => {
+    pend = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (prog) prog.style.setProperty("--p", max > 0 ? (scrollY / max).toFixed(4) : 0);
+    if (foto && !quieto && scrollY < innerHeight * 1.2) foto.style.setProperty("--py", (scrollY * 0.12).toFixed(1) + "px");
+  };
+  addEventListener("scroll", () => { if (!pend) { pend = true; requestAnimationFrame(alDesplazar); } }, { passive: true });
+  alDesplazar();
+
+  const fino = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (fino && !quieto) {
+    // ── Tarjetas que se inclinan con el cursor ─────────────
+    document.querySelectorAll(".servicio, .plan, .tarjeta-p, .beneficios > div, .flujo li, .por-pieza a").forEach(el => {
+      el.classList.add("inclina");
+      const fuerza = el.matches(".plan, .tarjeta-p") ? 5 : 8;
+      el.addEventListener("pointermove", e => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.classList.add("activa");
+        el.style.setProperty("--ry", ((x - .5) * fuerza).toFixed(2) + "deg");
+        el.style.setProperty("--rx", ((.5 - y) * fuerza).toFixed(2) + "deg");
+        el.style.setProperty("--ty", "-4px");
+        el.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        el.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      });
+      el.addEventListener("pointerleave", () => {
+        el.classList.remove("activa");
+        ["--rx", "--ry", "--ty"].forEach(v => el.style.removeProperty(v));
+      });
+    });
+
+    // ── Botones magnéticos ─────────────────────────────────
+    document.querySelectorAll(".btn-grande, .barra .btn, .cierre .btn").forEach(b => {
+      b.addEventListener("pointermove", e => {
+        const r = b.getBoundingClientRect();
+        b.classList.add("iman");
+        b.style.transform = `translate(${((e.clientX - r.left) / r.width - .5) * 10}px, ${((e.clientY - r.top) / r.height - .5) * 8}px)`;
+      });
+      b.addEventListener("pointerleave", () => { b.classList.remove("iman"); b.style.transform = ""; });
+    });
+
+    // ── Foco de luz en secciones oscuras ───────────────────
+    document.querySelectorAll(".ia, .cierre").forEach(sec => {
+      sec.addEventListener("pointermove", e => {
+        const r = sec.getBoundingClientRect();
+        sec.classList.add("foco");
+        sec.style.setProperty("--fx", (e.clientX - r.left) + "px");
+        sec.style.setProperty("--fy", (e.clientY - r.top) + "px");
+      });
+      sec.addEventListener("pointerleave", () => sec.classList.remove("foco"));
+    });
+  }
+
   // ── Aparición suave al bajar ─────────────────────────────
   if (!quieto && "IntersectionObserver" in window) {
-    const bloques = document.querySelectorAll(".cabeza, .servicio, .plan, .por-pieza, .flujo, .beneficios, .ia-promesa, .caso, .tarjeta-p, .pasos, .sobre, .faq, .cierre");
+    const bloques = document.querySelectorAll(".cabeza > :not(h2), .cabeza h2, .cierre h2, .servicio, .plan, .por-pieza, .flujo, .beneficios > div, .ia-promesa, .caso, .tarjeta-p, .pasos, .sobre, .faq details, .cierre");
     const io2 = new IntersectionObserver(entradas => {
       entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visto"); io2.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -6% 0px" });

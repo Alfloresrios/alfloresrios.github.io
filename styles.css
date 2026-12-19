@@ -73,7 +73,6 @@ h1 em,h2 em{font-style:normal;color:var(--azul)}
 .sello i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(22,163,74,.16)}
 .tarjeta-texto{background:#fff;border-radius:var(--r);padding:clamp(24px,4vw,48px);display:flex;flex-direction:column}
 .tarjeta h1{font-size:clamp(34px,4.6vw,58px);line-height:1.02;letter-spacing:-.045em}
-  text-decoration:none;font-weight:700;font-size:15px;color:var(--tinta);transition:background .2s ease,transform .2s ease}
 
 @media (max-width:860px){
   .tarjeta{grid-template-columns:1fr}
@@ -230,7 +229,7 @@ h1 em,h2 em{font-style:normal;color:var(--azul)}
 /* servicios */
 .servicios{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .servicio{background:#fff;border-radius:var(--r);padding:24px 22px 22px;display:flex;flex-direction:column;scroll-margin-top:90px;border:1px solid transparent;transition:border-color .2s ease,transform .3s ease}
-.servicio:hover{border-color:var(--linea);transform:translateY(-2px)}
+.servicio:hover{border-color:var(--linea)}
 .servicio:target{border-color:var(--azul)}
 .s-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--azul-suave);margin-bottom:18px}
 .s-ico svg{width:24px;height:24px;fill:none;stroke:var(--azul);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -369,3 +368,140 @@ h1 em,h2 em{font-style:normal;color:var(--azul)}
 .pie-pagina a{color:inherit}
 section[id]{scroll-margin-top:84px}
 @media (max-width:760px){section[id]{scroll-margin-top:110px}}
+
+/* ════════ v3 · movimiento ════════ */
+:root{--suave:cubic-bezier(.2,.7,.2,1);--rebote:cubic-bezier(.34,1.56,.64,1)}
+
+/* barra de progreso de lectura */
+.barra{position:sticky}
+.progreso{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--azul),var(--naranja));transform-origin:0 50%;transform:scaleX(var(--p,0))}
+
+/* entrada de la portada */
+@keyframes velo{from{clip-path:inset(0 0 100% 0 round var(--r))}to{clip-path:inset(0 0 0 0 round var(--r))}}
+@keyframes acerca{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes sube{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+.tarjeta-foto{animation:velo 1.1s var(--suave) both}
+.tarjeta-foto img{animation:acerca 1.8s var(--suave) both;will-change:transform}
+.tarjeta-texto{animation:sube .9s var(--suave) .15s both}
+.tarjeta-texto>*{animation:sube .8s var(--suave) both}
+.tarjeta-texto>:nth-child(1){animation-delay:.3s}.tarjeta-texto>:nth-child(2){animation-delay:.4s}
+.tarjeta-texto>:nth-child(3){animation-delay:.55s}.tarjeta-texto>:nth-child(4){animation-delay:.7s}
+.tarjeta-texto>:nth-child(5){animation-delay:.8s}.tarjeta-texto>:nth-child(6){animation-delay:.85s}.tarjeta-texto>:nth-child(7){animation-delay:.95s}
+.necesito li{animation:pop .6s var(--suave) both}
+.necesito li:nth-child(1){animation-delay:.95s}.necesito li:nth-child(2){animation-delay:1.02s}.necesito li:nth-child(3){animation-delay:1.09s}
+.necesito li:nth-child(4){animation-delay:1.16s}.necesito li:nth-child(5){animation-delay:1.23s}
+.sello{animation:sube .7s var(--suave) 1s both}
+.confianza li{animation:sube .7s var(--suave) both}
+.confianza li:nth-child(1){animation-delay:1.1s}.confianza li:nth-child(2){animation-delay:1.18s}.confianza li:nth-child(3){animation-delay:1.26s}
+.confianza li:nth-child(4){animation-delay:1.34s}.confianza li:nth-child(5){animation-delay:1.42s}.confianza li:nth-child(6){animation-delay:1.5s}
+
+/* punto verde que late */
+@keyframes late{0%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}100%{box-shadow:0 0 0 10px rgba(22,163,74,0)}}
+.sello i{animation:late 1.8s ease-out infinite}
+
+/* chips flotantes sobre la foto */
+@keyframes flota{0%,100%{transform:translateY(0) rotate(var(--g,0deg))}50%{transform:translateY(-10px) rotate(var(--g,0deg))}}
+.flota{position:absolute;display:inline-flex;align-items:center;gap:7px;padding:8px 13px 8px 9px;border-radius:999px;background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:13px;font-weight:800;color:var(--tinta);box-shadow:0 10px 24px -12px rgba(18,21,28,.35);
+  opacity:0;animation:pop .7s var(--rebote) forwards,flota 5s ease-in-out infinite}
+.flota b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--azul);color:#fff;font-size:10px}
+.flota.f1{top:9%;left:7%;--g:-4deg;animation-delay:1.2s,1.9s}
+.flota.f2{top:30%;right:7%;--g:3deg;animation-delay:1.35s,2.6s}.flota.f2 b{background:var(--naranja)}
+.flota.f3{top:52%;left:9%;--g:-2deg;animation-delay:1.5s,3.2s}.flota.f3 b{background:var(--tinta)}
+.tarjeta-foto img{translate:0 var(--py,0px)}
+
+/* títulos palabra por palabra */
+.palabra{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.palabra>span{display:inline-block;transform:translateY(105%);transition:transform .8s var(--suave);transition-delay:calc(var(--w,0) * 45ms)}
+.dividido.visto .palabra>span,.dividido.listo .palabra>span{transform:none}
+
+/* aparición escalonada en rejillas */
+.aparece{transition-delay:calc(var(--i,0) * 90ms)}
+.caso .caso-media img,.caso .caso-media video,.tarjeta-p .tp-media>img{transition:transform 1.4s var(--suave)}
+.caso.aparece:not(.visto) .caso-media img,.caso.aparece:not(.visto) .caso-media video{transform:scale(1.08)}
+
+/* tarjetas que se inclinan con el cursor */
+.inclina{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .5s var(--suave),border-color .2s ease,opacity .8s var(--suave);position:relative}
+.inclina.aparece:not(.visto){--ty:24px}
+.inclina.aparece.visto{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px))}
+.inclina.activa{transition:transform .12s linear,border-color .2s ease}
+.inclina::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 45%)}
+.inclina.activa::after{opacity:1}
+.servicio.destacado.inclina::after,.flujo li.inclina::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(143,169,255,.22),transparent 45%)}
+.servicio .s-ico{transition:transform .5s var(--rebote),background .3s ease}
+.servicio:hover .s-ico{transform:rotate(-8deg) scale(1.12)}
+.cotiza span,.enlace span{display:inline-block;transition:transform .3s var(--suave)}
+.cotiza:hover span,.enlace:hover span{transform:translateX(4px)}
+.necesito a:hover{transform:translateY(-2px)}
+.necesito a{transition:background .2s ease,transform .25s var(--suave)}
+
+/* botones magnéticos */
+.btn{transition:transform .35s var(--suave),background .2s ease}
+.btn.iman{transition:transform .15s linear,background .2s ease}
+
+/* IA: órbitas de modelos */
+.ia{position:relative;overflow:hidden}
+.ia-dentro{position:relative;z-index:1}
+.ia-orbitas{position:absolute;right:-180px;top:-140px;width:720px;height:720px;opacity:.55;pointer-events:none}
+.ia-orbitas svg{width:100%;height:100%;overflow:visible}
+.ia-orbitas circle{fill:none;stroke:rgba(143,169,255,.28);stroke-width:1}
+.ia-orbitas .o2{stroke-dasharray:3 9}
+.ia-orbitas .giro circle{fill:#8FA9FF;stroke:none}
+.ia-orbitas .giro circle.nar{fill:var(--naranja)}
+.ia-orbitas .nucleo{fill:rgba(143,169,255,.18);stroke:rgba(143,169,255,.5)}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes respira{0%,100%{r:26}50%{r:34}}
+.giro{transform-origin:300px 300px;animation:gira 26s linear infinite}
+.giro.g2{animation-duration:38s;animation-direction:reverse}
+.giro.g3{animation-duration:54s}
+.nucleo{animation:respira 4s ease-in-out infinite}
+
+/* flujo de IA: un pulso recorre los pasos */
+@keyframes pulso{0%,100%{border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.06)}8%{border-color:rgba(143,169,255,.8);background:rgba(143,169,255,.16)}20%{border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.06)}}
+.flujo.visto li:not(.humano){animation:pulso 6s ease-in-out infinite;animation-delay:calc(var(--i,0) * 1s)}
+@keyframes brillo{0%,100%{box-shadow:0 0 0 0 rgba(255,107,26,0)}50%{box-shadow:0 0 0 6px rgba(255,107,26,.18)}}
+.flujo.visto li.humano{animation:brillo 2.4s ease-in-out infinite}
+
+/* herramientas en marquesina */
+.marquesina{margin-top:26px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquesina .pista{display:flex;width:max-content;animation:desliza 32s linear infinite}
+.marquesina:hover .pista{animation-play-state:paused}
+.marquesina .herramientas{margin:0;flex-wrap:nowrap;padding-right:8px}
+@keyframes desliza{to{transform:translateX(-50%)}}
+
+/* foco que sigue al cursor en secciones oscuras */
+.ia::before,.cierre::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;
+  background:radial-gradient(600px circle at var(--fx,50%) var(--fy,50%),rgba(91,130,255,.16),transparent 60%)}
+.ia.foco::before,.cierre.foco::before{opacity:1}
+.cierre{position:relative;overflow:hidden}
+.cierre>*{position:relative}
+
+/* cotizador: chips que rebotan */
+.opciones input:checked+span{animation:pop .35s var(--rebote)}
+.qr{transition:transform .5s var(--rebote)}
+.qr:hover{transform:rotate(-3deg) scale(1.04)}
+
+/* preguntas: respuesta que se desliza */
+@keyframes abre{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.faq details[open] p{animation:abre .35s var(--suave)}
+.faq details{transition:background .2s ease}
+.faq details:hover{background:#FBFCFE}
+
+/* logros y trayectoria */
+.trayectoria li{transition:transform .3s var(--suave)}
+.trayectoria li:hover{transform:translateX(6px)}
+.trayectoria .logo{transition:transform .5s var(--rebote)}
+.trayectoria li:hover .logo{transform:rotate(-8deg) scale(1.08)}
+
+/* barra móvil con rebote */
+.barra-movil{transition:transform .5s var(--rebote)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .flota{opacity:1}
+  .palabra>span{transform:none}
+  .inclina{transform:none}
+  .progreso{display:none}
+}
