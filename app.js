@@ -1,4 +1,4 @@
-/* Alfredo Flores · tarjeta y portafolio */
+/* Alfredo Flores, tarjeta y portafolio */
 (() => {
   // ── Datos que pueden cambiar ─────────────────────────────
   const WHATSAPP = "522213226886";
@@ -17,13 +17,18 @@
   // ── Cotizador: botones "Cotizar" marcan el servicio y bajan al formulario ──
   const form = document.querySelector("[data-cotizador]");
   const casillas = form ? [...form.querySelectorAll('input[type="checkbox"]')] : [];
+  let auto = "";
   document.querySelectorAll("[data-cotizar]").forEach(a => {
     a.addEventListener("click", () => {
       const v = a.dataset.cotizar;
       const c = casillas.find(x => x.value === v || v.startsWith(x.value) || x.value.startsWith(v));
-      const extra = { "Página web nueva": "Desarrollo web", "App o prototipo": "Apps y prototipos", "Cortometraje animado": "Animación con IA", "Sesión de consultoría en IA": "Consultoría en IA" }[v];
+      const extra = { "Página sencilla": "Desarrollo web", "Sitio profesional": "Desarrollo web", "Sitio interactivo": "Desarrollo web", "Reel editado": "Producción audiovisual", "Cápsula animada con IA": "Animación con IA", "Sesión de grabación": "Producción audiovisual", "App, videojuego o cortometraje": "Apps y prototipos", "Sesión de consultoría en IA": "Consultoría en IA" }[v];
       const objetivo = c || casillas.find(x => x.value === extra);
+      // Solo un plan a la vez
+      if (v.startsWith("Plan ")) casillas.forEach(x => { if (x.value.startsWith("Plan ")) x.checked = false; });
       if (objetivo) objetivo.checked = true;
+      // En las piezas sueltas, el mensaje dice cuál eligió
+      if (extra && form && (!form.detalle.value.trim() || form.detalle.value === auto)) form.detalle.value = auto = `Me interesa: ${v}.`;
     });
   });
 
@@ -34,13 +39,14 @@
     if (quien) t = `Hola Alfredo, soy ${quien}. Me gustaría una cotización`;
     t += elegidos.length ? ` de: ${elegidos.join(", ")}.` : ".";
     if (detalle) t += `\n\n${detalle}`;
+    if (form.codigo.value) t += `\n\nCódigo de descuento: ${form.codigo.value}`;
     return t;
   };
   if (form) {
     form.addEventListener("submit", e => { e.preventDefault(); window.open(wa(armar()), "_blank", "noopener"); });
     const correo = form.querySelector("[data-correo]");
     correo.addEventListener("click", () => {
-      correo.href = `mailto:${CORREO}?subject=${encodeURIComponent("Cotización · Alfredo Flores")}&body=${encodeURIComponent(armar())}`;
+      correo.href = `mailto:${CORREO}?subject=${encodeURIComponent("Cotización para Alfredo Flores")}&body=${encodeURIComponent(armar())}`;
     });
   }
 
@@ -144,11 +150,42 @@
   alDesplazar();
 
   const fino = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // ── Planes y servicios: se inclinan hacia el mouse ───────
+  // Misma fórmula que la foto del doctor en RhinoKlinic: 9° y 7° (en styles.css, v5) y suavidad .12.
+  // La tarjeta bajo el mouse se mueve completa; las vecinas acompañan un poco.
+  document.querySelectorAll(".plan, .servicio").forEach(c => c.classList.add("tilt"));
+  if (fino && !quieto) document.querySelectorAll(".planes, .servicios").forEach(grupo => {
+    const cs = [...grupo.children].map(el => ({ el, tx: 0, ty: 0, b: 0, cx: 0, cy: 0, cb: 0 }));
+    const lim = v => Math.max(-1, Math.min(1, v));
+    let raf = 0;
+    const paso = () => {
+      let falta = 0;
+      cs.forEach(c => {
+        c.cx += (c.tx - c.cx) * .12; c.cy += (c.ty - c.cy) * .12; c.cb += (c.b - c.cb) * .12;
+        falta += Math.abs(c.tx - c.cx) + Math.abs(c.ty - c.cy) + Math.abs(c.b - c.cb);
+        c.el.style.setProperty("--tx", c.cx.toFixed(3)); c.el.style.setProperty("--ty", c.cy.toFixed(3)); c.el.style.setProperty("--luz", c.cb.toFixed(3));
+      });
+      raf = falta > .002 ? requestAnimationFrame(paso) : 0;
+    };
+    const mover = () => { if (!raf) raf = requestAnimationFrame(paso); };
+    grupo.addEventListener("pointermove", e => {
+      cs.forEach(c => {
+        const r = c.el.getBoundingClientRect(), dentro = c.el.contains(e.target), f = dentro ? 1 : .3;
+        c.tx = lim((e.clientX - r.left - r.width / 2) / (r.width * .5)) * f;
+        c.ty = lim((e.clientY - r.top - r.height / 2) / (r.height * .5)) * f;
+        c.b = dentro ? 1 : 0;
+      });
+      mover();
+    });
+    grupo.addEventListener("pointerleave", () => { cs.forEach(c => { c.tx = c.ty = c.b = 0; }); mover(); });
+  });
+
   if (fino && !quieto) {
     // ── Tarjetas que se inclinan con el cursor ─────────────
-    document.querySelectorAll(".servicio, .plan, .tarjeta-p, .beneficios > div, .flujo li, .por-pieza a").forEach(el => {
+    document.querySelectorAll(".tarjeta-p, .beneficios > div, .flujo li, .por-pieza a").forEach(el => {
       el.classList.add("inclina");
-      const fuerza = el.matches(".plan, .tarjeta-p") ? 5 : 8;
+      const fuerza = el.matches(".tarjeta-p") ? 5 : 8;
       el.addEventListener("pointermove", e => {
         const r = el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -189,7 +226,7 @@
 
   // ── Aparición suave al bajar ─────────────────────────────
   if (!quieto && "IntersectionObserver" in window) {
-    const bloques = document.querySelectorAll(".cabeza > :not(h2), .cabeza h2, .cierre h2, .servicio, .plan, .por-pieza, .flujo, .beneficios > div, .ia-promesa, .caso, .tarjeta-p, .pasos, .sobre, .faq details, .cierre");
+    const bloques = document.querySelectorAll(".cabeza > :not(h2), .cabeza h2, .cierre h2, .servicio, .plan, .extras, .cupon, .por-pieza, .flujo, .beneficios > div, .ia-promesa, .caso, .tarjeta-p, .pasos, .sobre, .faq details, .cierre");
     const io2 = new IntersectionObserver(entradas => {
       entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visto"); io2.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -6% 0px" });
