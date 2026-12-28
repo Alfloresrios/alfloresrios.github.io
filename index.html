@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Alfredo Flores, estudio digital","url":"https://alfloresrios.github.io/","image":"https://alfloresrios.github.io/img/og.jpg","telephone":"+52 221 322 6886","email":"alfloresrios2003@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Puebla","addressRegion":"Puebla","addressCountry":"MX"},"founder":{"@type":"Person","name":"Alfredo Flores Ríos","jobTitle":"Diseñador digital","alumniOf":"Universidad Iberoamericana Puebla","sameAs":["https://www.linkedin.com/in/alfloresrios/","https://github.com/Alfloresrios"]},"areaServed":"México","knowsAbout":["Desarrollo web","Apps","Redes sociales","Producción audiovisual","Animación","Inteligencia artificial"]}
 </script>
@@ -98,12 +98,12 @@
   <section class="confianza" aria-label="Con quién he trabajado">
     <p>He trabajado con</p>
     <ul>
-      <li><img src="img/rk-iso.png" alt="" width="22" height="22">RhinoKlinic</li>
-      <li><img src="img/om-iso.png" alt="" width="22" height="22">Centro Contra la Sordera</li>
-      <li><span class="mini negro">BB</span>Burning Boats Studios</li>
-      <li><span class="mini azul2">GT</span>GEDITEC</li>
-      <li><span class="mini amarillo">LC</span>Laboratorio Creativo</li>
-      <li><span class="mini rojo">IB</span>IBERO Puebla</li>
+      <li><img src="img/rk-iso.png" alt="" width="34" height="34"><span>RhinoKlinic</span></li>
+      <li><img src="img/om-iso.png" alt="" width="34" height="34"><span>Centro Contra la Sordera</span></li>
+      <li><img src="img/logo-bb.jpg" alt="" width="42" height="42"><span>Burning Boats Studios</span></li>
+      <li><img src="img/logo-geditec.jpg" alt="" width="42" height="42"><span>GEDITEC</span></li>
+      <li class="lleno lc"><img src="img/logo-lc-completo.jpg" alt="Laboratorio Creativo" width="180" height="54"></li>
+      <li class="lleno ib"><img src="img/logo-ibero.svg" alt="IBERO Puebla" width="90" height="36"></li>
     </ul>
   </section>
 
@@ -501,28 +501,106 @@
 
   <!-- ── 7. Sobre mí ─────────────────────────────── -->
   <section class="seccion" id="sobre-mi">
-    <div class="sobre">
-      <div class="sobre-texto">
-        <p class="eti">Sobre mí</p>
-        <h2>Estudiante, <em>con experiencia real.</em></h2>
-        <p class="intro">Estudio Diseño de Interacción y Animación en la IBERO Puebla y trabajo desde 2022 con estudios, agencias y marcas. Empecé diseñando videojuegos; hoy diseño, programo y cuento historias para que cada proyecto se vea bien, se entienda y funcione.</p>
+    <div class="cabeza">
+      <p class="eti">Sobre mí</p>
+      <h2>Estudiante, <em>con experiencia real.</em></h2>
+      <p class="intro">Empecé diseñando videojuegos. Hoy diseño, programo y cuento historias para que cada proyecto se vea bien, se entienda y funcione.</p>
+    </div>
 
-        <div class="estudios">
-          <div class="estudio"><span class="mini rojo">IB</span><div><b>Diseño de Interacción y Animación</b><small>Universidad IBERO Puebla, 2021 — hoy</small></div></div>
-          <div class="estudio"><span class="mini azul2">GT</span><div><b>Diseño de Videojuegos</b><small>Instituto GEDITEC, 2019 — 2021</small></div></div>
-        </div>
+    <div class="cv">
+      <aside class="cv-lado">
+        <div class="cv-foto"><img src="img/alfredo-retrato.jpg" alt="Alfredo Flores" width="900" height="840" loading="lazy"></div>
+        <h3>Alfredo Flores</h3>
+        <p class="cv-puesto">Diseñador digital: web, apps y multimedia</p>
+        <dl>
+          <div><dt>Ubicación</dt><dd>Puebla, México</dd></div>
+          <div><dt>Trabajando desde</dt><dd>2022</dd></div>
+        </dl>
+        <h4>Lo que hago</h4>
+        <ul class="cv-chips"><li>Diseño web</li><li>Apps</li><li>UX/UI</li><li>Redes sociales</li><li>Edición de video</li><li>Producción audiovisual</li><li>Animación</li><li>Modelado 3D</li></ul>
+        <h4>Con qué trabajo</h4>
+        <ul class="cv-chips linea"><li>Photoshop</li><li>Illustrator</li><li>Premiere Pro</li><li>After Effects</li><li>Figma</li><li>Xcode</li><li>Blender</li><li>Unreal Engine 5</li><li>GitHub</li><li>Notion</li></ul>
+        <a class="btn btn-azul" href="CV-Alfredo-Flores.pdf" target="_blank" rel="noopener">Ver CV en PDF</a>
+      </aside>
 
-        <ul class="logros">
-          <li><b>Finalista A! Diseño</b><span>Mejor Corto Animado Universitario 2023</span></li>
-          <li><b>Reconocimiento IBERO Puebla</b><span>Diseño del Conversatorio de la Jornada ARU 2026</span></li>
+      <div class="cv-hoja" data-cv>
+        <div class="cv-regla"><p data-cv-aviso aria-live="polite">Toque un año o un puesto.</p><div role="group" aria-label="Elegir año"><button type="button" data-anio="2019" aria-pressed="false">2019</button><button type="button" data-anio="2020" aria-pressed="false">2020</button><button type="button" data-anio="2021" aria-pressed="false">2021</button><button type="button" data-anio="2022" aria-pressed="false">2022</button><button type="button" data-anio="2023" aria-pressed="false">2023</button><button type="button" data-anio="2024" aria-pressed="false">2024</button><button type="button" data-anio="2025" aria-pressed="false">2025</button><button type="button" data-anio="2026" aria-pressed="false">2026</button></div></div>
+        <h4>Experiencia</h4>
+        <ol class="cv-filas">
+            <li class="cv-fila" data-ini="2026" data-fin="2027" data-corto="Alfredo Flores" style="--a:7;--b:8;--c:#2D5BFF">
+              <button type="button" aria-expanded="false" aria-controls="cv-af">
+                <span class="cv-logo af">af</span>
+                <span class="cv-que"><b>Estudio digital propio</b><small>Alfredo Flores, Puebla</small><span class="cv-cuando">2026 — hoy</span></span>
+                <span class="cv-pista" aria-hidden="true"><i class="sigue"></i></span>
+                <span class="cv-mas" aria-hidden="true"></span>
+              </button>
+              <div class="cv-detalle" id="cv-af"><div><p>Páginas web, redes, contenido y animación para consultorios y marcas. Trato directo conmigo, de principio a fin.</p><ul class="chips"><li>RhinoKlinic</li><li>Centro Contra la Sordera</li><li>Web</li><li>Redes</li><li>Animación con IA</li></ul><a class="enlace" href="#trabajos">Ver trabajos <span aria-hidden="true">→</span></a></div></div>
+            </li>
+            <li class="cv-fila" data-ini="2025.8" data-fin="2027" data-corto="Burning Boats Studios" style="--a:6.8;--b:8;--c:#0F2230">
+              <button type="button" aria-expanded="false" aria-controls="cv-bb">
+                <span class="cv-logo "><img src="img/logo-bb.jpg" alt="" width="52" height="52" loading="lazy"></span>
+                <span class="cv-que"><b>Diseñador UX/UI y técnico de videojuegos</b><small>Burning Boats Studios, a distancia</small><span class="cv-cuando">2025 — 2026</span></span>
+                <span class="cv-pista" aria-hidden="true"><i></i></span>
+                <span class="cv-mas" aria-hidden="true"></span>
+              </button>
+              <div class="cv-detalle" id="cv-bb"><div><p>Interfaces, flujos de usuario, prototipos y documentación, junto al equipo de desarrollo. Participé en Mindaro, el videojuego del estudio hecho en Unreal&nbsp;Engine&nbsp;5.</p><ul class="chips"><li>UX/UI</li><li>Prototipos</li><li>Unreal Engine 5</li><li>Documentación</li></ul><a class="enlace" href="https://burningboats.github.io/" target="_blank" rel="noopener">Ver el estudio <span aria-hidden="true">↗</span></a></div></div>
+            </li>
+            <li class="cv-fila" data-ini="2024.75" data-fin="2027" data-corto="GEDITEC" style="--a:5.75;--b:8;--c:#2B6C93">
+              <button type="button" aria-expanded="false" aria-controls="cv-gt">
+                <span class="cv-logo "><img src="img/logo-geditec.jpg" alt="" width="52" height="52" loading="lazy"></span>
+                <span class="cv-que"><b>Director de media digital</b><small>GEDITEC, Puebla</small><span class="cv-cuando">2024 — 2026</span></span>
+                <span class="cv-pista" aria-hidden="true"><i></i></span>
+                <span class="cv-mas" aria-hidden="true"></span>
+              </button>
+              <div class="cv-detalle" id="cv-gt"><div><p>Entré como diseñador de medios digitales y después pasé a coordinar proyectos. Llevé la presencia digital de la marca, además de modelado, impresión 3D y programación.</p><ul class="chips"><li>Diseño gráfico y web</li><li>Redes</li><li>Coordinación</li><li>Modelado e impresión 3D</li><li>Programación</li></ul></div></div>
+            </li>
+            <li class="cv-fila" data-ini="2022" data-fin="2024" data-corto="Laboratorio Creativo" style="--a:3;--b:5;--c:#E0B400">
+              <button type="button" aria-expanded="false" aria-controls="cv-lc">
+                <span class="cv-logo "><img src="img/logo-lc.jpg" alt="" width="52" height="52" loading="lazy"></span>
+                <span class="cv-que"><b>Community manager y media creator</b><small>Laboratorio Creativo, Puebla</small><span class="cv-cuando">2022 — 2023</span></span>
+                <span class="cv-pista" aria-hidden="true"><i></i></span>
+                <span class="cv-mas" aria-hidden="true"></span>
+              </button>
+              <div class="cv-detalle" id="cv-lc"><div><p>Manejo completo de las cuentas de la casa productora: planeación, contenido, edición de video, diseño y sitio web.</p><ul class="chips"><li>Redes</li><li>Contenido</li><li>Edición de video</li><li>Sitio web</li></ul><a class="enlace" href="https://www.instagram.com/laboratorio.creativomx/" target="_blank" rel="noopener">Ver su Instagram <span aria-hidden="true">↗</span></a></div></div>
+            </li>
+        </ol>
+        <h4>Formación</h4>
+        <ol class="cv-filas">
+            <li class="cv-fila" data-ini="2021.5" data-fin="2027" data-corto="IBERO Puebla" style="--a:2.5;--b:8;--c:#D5002B">
+              <button type="button" aria-expanded="false" aria-controls="cv-ib">
+                <span class="cv-logo ib"><img src="img/logo-ibero.svg" alt="" width="52" height="52" loading="lazy"></span>
+                <span class="cv-que"><b>Diseño de Interacción y Animación</b><small>IBERO Puebla</small><span class="cv-cuando">2021 — hoy</span></span>
+                <span class="cv-pista" aria-hidden="true"><i class="sigue"></i></span>
+                <span class="cv-mas" aria-hidden="true"></span>
+              </button>
+              <div class="cv-detalle" id="cv-ib"><div><p>Carrera en curso. En estos años llegaron el corto finalista en A! Diseño y el reconocimiento por el diseño del Conversatorio de la Jornada ARU.</p><ul class="chips"><li>Interacción</li><li>Animación</li><li>Interfaces</li><li>Prototipos</li></ul></div></div>
+            </li>
+            <li class="cv-fila" data-ini="2019" data-fin="2021.5" data-corto="Instituto GEDITEC" style="--a:0;--b:2.5;--c:#2B6C93">
+              <button type="button" aria-expanded="false" aria-controls="cv-gi">
+                <span class="cv-logo "><img src="img/logo-geditec.jpg" alt="" width="52" height="52" loading="lazy"></span>
+                <span class="cv-que"><b>Diseño de Videojuegos</b><small>Instituto GEDITEC, Puebla</small><span class="cv-cuando">2019 — 2021</span></span>
+                <span class="cv-pista" aria-hidden="true"><i></i></span>
+                <span class="cv-mas" aria-hidden="true"></span>
+              </button>
+              <div class="cv-detalle" id="cv-gi"><div><p>Aquí empecé a diseñar. Años después regresé, ya como parte del equipo.</p><ul class="chips"><li>Videojuegos</li><li>Modelado 3D</li></ul></div></div>
+            </li>
+        </ol>
+        <h4>Reconocimientos</h4>
+        <ul class="cv-premios">
+          <li data-ini="2023" data-fin="2024"><span aria-hidden="true">2023</span><div><b>Finalista A! Diseño</b><small>Mejor Corto Animado Universitario</small></div></li>
+          <li data-ini="2026" data-fin="2027"><span aria-hidden="true">2026</span><div><b>Reconocimiento IBERO Puebla</b><small>Diseño del Conversatorio, Jornada ARU</small></div></li>
         </ul>
       </div>
-      <ul class="trayectoria">
-        <li><span class="logo azul">af</span><div><b>Alfredo Flores, estudio digital</b><small>Puebla, 2026 — hoy</small><p>Páginas, redes, contenido y animación para consultorios y marcas.</p></div></li>
-        <li><span class="logo negro">BB</span><div><b>Diseñador UX/UI</b><small>Burning Boats Studios, Guadalajara, 2025 — 2026</small><p>Interfaces, flujos de usuario, prototipos y documentación de producto.</p></div></li>
-        <li><span class="logo azul2">GT</span><div><b>Director de media digital</b><small>GEDITEC, Puebla, 2024 — 2026</small><p>Presencia digital de la marca: diseño gráfico y web, redes, modelado e impresión 3D y programación.</p></div></li>
-        <li><span class="logo amarillo">LC</span><div><b>Community manager y media creator</b><small>Laboratorio Creativo, Puebla, 2022 — 2023</small><p>Cuentas y redes de la casa productora, edición de video, diseño y sitio web.</p></div></li>
-      </ul>
+    </div>
+
+    <div class="redes" id="redes">
+      <div class="redes-texto"><p class="eti">Redes</p><h3>Sigamos en contacto.</h3></div>
+      <div class="redes-lista">
+        <a class="red in" href="https://www.linkedin.com/in/alfloresrios/" target="_blank" rel="noopener"><span class="red-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5.200" cy="5" r="2.200"/><rect x="3.300" y="8.800" width="3.800" height="11.700"/><path d="M9.500 8.800h3.650v1.600c.6-1.050 1.900-1.900 3.700-1.900 3.500 0 4.250 2.200 4.250 5.250v6.750h-3.800v-6c0-1.450-.1-3.150-1.950-3.150-1.900 0-2.150 1.450-2.150 3v6.150H9.500z"/></g></svg></span><span><b>LinkedIn</b><small>Mi trayectoria</small></span><i aria-hidden="true">↗</i></a>
+        <a class="red gh" href="https://github.com/Alfloresrios" target="_blank" rel="noopener"><span class="red-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820.640-.180 1.320-.270 2-.270s1.360.090 2 .270c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.200 0 .210.150.460.550.380A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8z"/></svg></span><span><b>GitHub</b><small>Mi código</small></span><i aria-hidden="true">↗</i></a>
+        <a class="red wa" href="https://wa.me/522213226886" target="_blank" rel="noopener"><span class="red-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .5 0 .7.5l.9 2.1c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.3 0 .6.4.8 1.6 2.2 3.3 2.9.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l2 1c.3.1.4.3.4.5 0 .6-.3 1.6-1.6 2-1.2.4-3.4-.1-5.6-2.1-2.3-2.1-3-4-2.9-5.1 0-.6.3-1.4.4-1.7Z" fill="currentColor"/></svg></span><span><b>WhatsApp</b><small>221 322 6886</small></span><i aria-hidden="true">↗</i></a>
+        <a class="red ml" href="mailto:alfloresrios2003@gmail.com" ><span class="red-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7.500 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><b>Correo</b><small>Escríbame</small></span><i aria-hidden="true">↗</i></a>
+      </div>
     </div>
   </section>
 
@@ -593,7 +671,8 @@
 <!-- Iconos y miniaturas: mismos formatos del calendario AF-2026-010 -->
 <svg class="sprite" width="0" height="0" aria-hidden="true">
   <defs>
-    <linearGradient id="g-cam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9B5CC"/><stop offset="1" stop-color="#5F6E8C"/></linearGradient>
+    <linearGradient id="g-lente" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4F9E"/><stop offset="1" stop-color="#131A3C"/></linearGradient>
+    <radialGradient id="g-cristal" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#8FA9FF"/><stop offset=".45" stop-color="#2D5BFF"/><stop offset="1" stop-color="#1A1E4A"/></radialGradient>
     <linearGradient id="g-ani" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9452"/><stop offset="1" stop-color="#E4550A"/></linearGradient>
     <linearGradient id="g-foto" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B82FF"/><stop offset="1" stop-color="#1C3BD4"/></linearGradient>
   </defs>
@@ -616,7 +695,7 @@
   <symbol id="m-post" viewBox="0 0 92 100"><rect x="26" y="2" width="62" height="80" rx="11" fill="#B9C9FF"/><rect x="16" y="8" width="62" height="82" rx="11" fill="#DCE5FF"/><rect x="4" y="14" width="64" height="84" rx="11" fill="#fff"/><rect x="10" y="20" width="52" height="42" rx="7" fill="url(#g-foto)"/><circle cx="23" cy="33" r="5" fill="#fff"/><path d="M10 57l15-13 10 8 12-13 15 14v2a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7z" fill="#fff" fill-opacity=".85"/><rect x="10" y="69" width="40" height="6" rx="3" fill="#12151C"/><rect x="10" y="80" width="50" height="4.500" rx="2.200" fill="#C5CDDC"/><rect x="10" y="88" width="30" height="4.500" rx="2.200" fill="#C5CDDC"/></symbol>
   <symbol id="m-reel" viewBox="0 0 62 108"><rect x="1" y="1" width="60" height="106" rx="13" fill="#12151C"/><g fill="none" stroke="#FF6B1A" stroke-width="2.400" stroke-linecap="round"><path d="M31 27a24 24 0 0 1 0 48" /><path d="M31 18a33 33 0 0 1 24 56" opacity=".55"/></g><circle cx="31" cy="51" r="14.500" fill="#fff"/><path d="M27 44v14l11-7z" fill="#12151C"/><rect x="9" y="84" width="34" height="6" rx="3" fill="#fff"/><rect x="9" y="96" width="44" height="3" rx="1.500" fill="#4A5264"/><rect x="9" y="96" width="19" height="3" rx="1.500" fill="#fff"/></symbol>
   <symbol id="m-his" viewBox="0 0 62 108"><rect x="1" y="1" width="60" height="106" rx="13" fill="#FFF3E6"/><rect x="8" y="8" width="14" height="2.600" rx="1.300" fill="#12151C"/><rect x="24" y="8" width="14" height="2.600" rx="1.300" fill="#D8CFC4"/><rect x="40" y="8" width="14" height="2.600" rx="1.300" fill="#D8CFC4"/><circle cx="15" cy="21" r="6" fill="#fff" stroke="#FF6B1A" stroke-width="2"/><rect x="7" y="37" width="48" height="36" rx="8" fill="#fff"/><rect x="13" y="43" width="36" height="4.500" rx="2.200" fill="#12151C"/><rect x="18" y="50.500" width="26" height="4.500" rx="2.200" fill="#12151C"/><rect x="11.500" y="60" width="18" height="8.500" rx="4.200" fill="#E7EDFF"/><rect x="32.500" y="60" width="18" height="8.500" rx="4.200" fill="#E7EDFF"/><rect x="13" y="84" width="36" height="12" rx="6" fill="#16A34A"/></symbol>
-  <symbol id="m-ses" viewBox="0 0 62 108"><rect x="1" y="1" width="60" height="106" rx="13" fill="url(#g-cam)"/><circle cx="31" cy="48" r="12.500" fill="#F1DFCE"/><path d="M8 107c0-24 8-40 23-40s23 16 23 40z" fill="#fff"/><circle cx="33" cy="13" r="3.200" fill="#FF3B30"/><rect x="39" y="10.500" width="14" height="5" rx="2.500" fill="#fff"/></symbol>
+  <symbol id="m-ses" viewBox="0 0 62 108"><rect x="1" y="1" width="60" height="106" rx="13" fill="url(#g-lente)"/><circle cx="12" cy="13" r="3" fill="#FF3B30"/><rect x="18" y="11" width="15" height="4" rx="2" fill="#fff"/><rect x="43" y="10" width="10" height="6" rx="1.800" fill="none" stroke="#fff" stroke-width="1.200"/><rect x="44.500" y="11.500" width="5" height="3" rx=".8" fill="#fff"/><circle cx="31" cy="49" r="22" fill="#0A0E20"/><circle cx="31" cy="49" r="22" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.600"/><circle cx="31" cy="49" r="17" fill="none" stroke="#5B82FF" stroke-width="1.400" stroke-dasharray="1.500 3"/><circle cx="31" cy="49" r="12.500" fill="url(#g-cristal)"/><circle cx="31" cy="49" r="5" fill="#0A0E20"/><path d="M22.500 44a10 10 0 0 1 7-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="37.500" cy="55" r="1.700" fill="#FF9452"/><g fill="#fff"><rect x="9" y="90" width="2.400" height="6" rx="1.200"/><rect x="13.600" y="86" width="2.400" height="14" rx="1.200"/><rect x="18.200" y="89" width="2.400" height="8" rx="1.200"/><rect x="22.800" y="84" width="2.400" height="18" rx="1.200"/><rect x="27.400" y="88" width="2.400" height="10" rx="1.200"/></g><g fill="#fff" fill-opacity=".35"><rect x="32" y="85" width="2.400" height="16" rx="1.200"/><rect x="36.600" y="90" width="2.400" height="6" rx="1.200"/><rect x="41.200" y="87" width="2.400" height="12" rx="1.200"/><rect x="45.800" y="89" width="2.400" height="8" rx="1.200"/><rect x="50.400" y="91" width="2.400" height="4" rx="1.200"/></g></symbol>
   <symbol id="m-ani" viewBox="0 0 62 108"><rect x="1" y="1" width="60" height="106" rx="13" fill="url(#g-ani)"/><circle cx="31" cy="51" r="14.500" fill="#fff"/><path d="M27 44v14l11-7z" fill="#E4550A"/><path d="M46 17q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7zM15 74q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5z" fill="#fff"/><rect x="9" y="95" width="44" height="3.500" rx="1.700" fill="#fff" fill-opacity=".5"/><rect x="9" y="95" width="27" height="3.500" rx="1.700" fill="#fff"/></symbol>
   <symbol id="m-tik" viewBox="0 0 62 108"><rect x="1" y="1" width="60" height="106" rx="13" fill="#0B0C10"/><use href="#i-tik" x="13" y="28" width="36" height="42"/><rect x="9" y="84" width="28" height="4.500" rx="2.200" fill="#fff"/><rect x="9" y="93" width="38" height="4" rx="2" fill="#4A5264"/></symbol>
   <symbol id="m-web" viewBox="0 0 146 100"><rect x="1" y="1" width="144" height="98" rx="13" fill="#fff"/><path d="M1 18V14A13 13 0 0 1 14 1h118a13 13 0 0 1 13 13v4z" fill="#12151C"/><circle cx="13" cy="9.700" r="2.500" fill="#FF6B1A"/><circle cx="21" cy="9.700" r="2.500" fill="#5F6779"/><circle cx="29" cy="9.700" r="2.500" fill="#5F6779"/><rect x="11" y="28" width="58" height="8" rx="4" fill="#12151C"/><rect x="11" y="41" width="44" height="5" rx="2.500" fill="#C5CDDC"/><rect x="11" y="50" width="50" height="5" rx="2.500" fill="#C5CDDC"/><rect x="11" y="64" width="38" height="13" rx="6.500" fill="#2D5BFF"/><rect x="82" y="28" width="52" height="58" rx="10" fill="url(#g-foto)"/><circle cx="108" cy="50" r="9" fill="#fff"/><path d="M92 86c0-14 7-22 16-22s16 8 16 22z" fill="#fff" fill-opacity=".9"/></symbol>
@@ -638,7 +717,7 @@
   </div>
 </dialog>
 
-<script src="app.js?v=12"></script>
-<script src="detalle.js?v=12"></script>
+<script src="app.js?v=13"></script>
+<script src="detalle.js?v=13"></script>
 </body>
 </html>

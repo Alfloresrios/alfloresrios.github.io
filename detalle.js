@@ -73,7 +73,7 @@
     reel: { nombre: "Reel editado", titulo: "Usted graba, yo lo dejo listo.", precio: "$1,000", incluye: ["Edición en vertical", "Subtítulos", "Listo para publicar"], pasos: [["Me manda su material", "Desde su celular está bien."], ["Edición", "Corte, ritmo y subtítulos."], ["Lo revisa", "Y me dice si ajustamos algo."], ["Entrega", "El archivo final es suyo."]], pido: ["Sus videos, en la mejor calidad que tenga.", "Decirme qué quiere comunicar."], no: ["Grabación: se agrega con una sesión."] },
     capsula: { nombre: "Cápsula animada con IA", titulo: "Una idea difícil, explicada en un minuto.", precio: "Desde $3,500", incluye: ["Hasta 60 segundos", "Guion y voz", "Animación y subtítulos"], pasos: [["El tema", "Qué quiere que se entienda."], ["Guion", "Usted lo aprueba antes de animar."], ["Animación y voz", "Hecha con IA, con revisión humana."], ["Entrega", "Lista para redes o para su sala de espera."]], pido: ["Revisar que el contenido sea correcto.", "Su logotipo, si quiere que aparezca."], no: ["Cortometrajes más largos: se cotizan aparte."] },
     grabacion: { nombre: "Sesión de grabación", titulo: "Medio día en su espacio, con equipo.", precio: "Desde $4,000", incluye: ["Medio día de grabación en Puebla", "Lista de tomas preparada antes", "El material grabado"], pasos: [["Planeamos", "Qué se graba y quién sale."], ["Preparo la lista", "Para no perder tiempo ese día."], ["Grabamos", "Medio día en su espacio."], ["Le entrego el material", "Listo para editarse."]], pido: ["Un espacio tranquilo y con buena luz.", "Permiso por escrito de quien aparezca."], no: ["Edición: va aparte, desde $1,000 por Reel."] },
-    consultoria: { nombre: "Consultoría en IA", titulo: "Salga sabiendo qué usar y por dónde empezar.", precio: "$1,200", incluye: ["Sesión de 90 minutos", "Plan de acción por escrito"], pasos: [["Me cuenta su día", "Qué le quita más tiempo."], ["Vemos herramientas", "Las que sirven para su caso."], ["Las probamos", "Con un ejemplo suyo."], ["Plan por escrito", "Qué hacer primero y qué no."]], pido: ["Una o dos tareas que quiera resolver."], no: ["Suscripciones a herramientas: las paga usted directo."] },
+    consultoria: { clase: "noche", nombre: "Consultoría en IA", titulo: "Salga sabiendo qué usar y por dónde empezar.", precio: "$1,200", incluye: ["Sesión de 90 minutos", "Plan de acción por escrito"], pasos: [["Me cuenta su día", "Qué le quita más tiempo."], ["Vemos herramientas", "Las que sirven para su caso."], ["Las probamos", "Con un ejemplo suyo."], ["Plan por escrito", "Qué hacer primero y qué no."]], pido: ["Una o dos tareas que quiera resolver."], no: ["Suscripciones a herramientas: las paga usted directo."] },
     app: { nombre: "App, videojuego o cortometraje", titulo: "Un proyecto con su propio alcance.", precio: "Se cotiza", incluye: ["Cotización sin costo", "Alcance y fechas por escrito", "Avances que puede ver y probar"], pasos: [["Platicamos", "La idea y para quién es."], ["Alcance", "Qué entra, qué no y cuánto cuesta."], ["Prototipo o guion", "Lo ve antes de producir."], ["Producción", "Con avances para revisar."], ["Entrega", "Archivos y accesos a su nombre."]], pido: ["Contarme la idea, aunque esté en borrador."], no: ["Cuentas de tiendas de apps y servicios externos."] }
   };
   // Pestañas dentro del detalle
@@ -230,6 +230,41 @@
     </div>
     <p class="hoja-nota">Las fechas de entrega van en su propuesta por escrito. Se paga 50% al iniciar y 50% al entregar.</p>`;
 
+  // Consultoría en IA: por qué importa, por qué la ofrezco y qué la distingue
+  const TAREAS = [
+    ["Contestar mensajes", "Un asistente prepara la respuesta con sus horarios, precios y tono. Usted la revisa y la envía.", "Un borrador de respuesta para sus tres preguntas más comunes."],
+    ["Hacer publicaciones", "De una idea suya salen varios textos y guiones con su estilo, no con frases de máquina.", "Un guion corto listo para grabar."],
+    ["Reportes y papeleo", "Resúmenes, formatos y tablas que hoy arma a mano, a partir de sus notas.", "Una plantilla que puede usar al día siguiente."],
+    ["Buscar información", "Cómo preguntar, cómo pedir las fuentes y cómo notar cuando la IA se equivoca.", "Una lista corta para verificar cualquier respuesta."]
+  ];
+  const htmlIA = p => `
+    <div class="ia-porque">
+      <section class="grande"><p>Por qué es tan importante</p><h3>La IA ya llegó a su negocio. Falta decidir cómo se usa.</h3><span>Bien usada, le devuelve horas cada semana. Mal usada, puede exponer datos de sus clientes o publicar errores con su nombre.</span></section>
+      <section><p>Por qué la ofrezco</p><h3>Porque trabajo con ella todos los días.</h3><span>Programo, animo y reviso con varios modelos. Sé dónde ayuda y dónde hay que desconfiar, y prefiero enseñárselo a que dependa de mí.</span></section>
+    </div>
+    <section class="ia-tareas">
+      <h3>¿Qué le quita más tiempo?</h3>
+      <div role="group" aria-label="Elegir tarea">${TAREAS.map(([n], i) => `<button type="button" data-tarea="${i}" aria-pressed="${!i}">${n}</button>`).join("")}</div>
+      <div class="ia-resp" data-resp aria-live="polite"></div>
+    </section>
+    <section class="ia-destaca">
+      <h3>Por qué destaca</h3>
+      <div class="ia-vs">
+        <div><p>Un curso en línea</p>${lista(["Ejemplos genéricos", "Muchas herramientas a la vez", "Termina en apuntes"], "nop")}</div>
+        <div class="gana"><p>Esta consultoría</p>${lista(["Su propio caso, en vivo", "Solo las herramientas que le sirven", "Termina en un plan por escrito"], "si")}</div>
+      </div>
+    </section>
+    <section class="ia-sesion">
+      <h3>Los 90 minutos</h3>
+      <ol>${p.pasos.map(([a, b], i) => `<li style="--d:${i}"><b>${a}</b><span>${b}</span></li>`).join("")}</ol>
+    </section>
+    <p class="hoja-nota">Solo le pido llegar con una o dos tareas que quiera resolver. Las suscripciones a herramientas no están incluidas: las paga usted directo.</p>`;
+  const pintaTarea = i => {
+    const [, a, b] = TAREAS[i], caja = $("[data-resp]");
+    cuerpo.querySelectorAll("[data-tarea]").forEach(x => x.setAttribute("aria-pressed", +x.dataset.tarea === i));
+    caja.innerHTML = `<div><small>Cómo ayuda la IA</small><p>${a}</p></div><div><small>Lo que se lleva</small><p>${b}</p></div>`;
+  };
+
   // Calendario, semanas y lista comparten un solo estado: aquí se pintan juntos
   // (el mouse da una vista previa; el clic la deja fija)
   const pinta = () => {
@@ -274,7 +309,7 @@
   const poner = id => {
     parar(); filtro = null; semana = 0; dia = 0; previa = null; actual = id;
     const plan = PLANES[id], p = plan || PIEZAS[id];
-    hoja.className = "hoja " + (plan ? plan.clase : "");
+    hoja.className = "hoja " + (p.clase || "");
     $("[data-hoja-nombre]").textContent = p.nombre;
     $("[data-hoja-titulo]").textContent = p.titulo;
     const grupo = GRUPOS.find(g => id in g);
@@ -285,9 +320,10 @@
     $("[data-hoja-base]").textContent = plan ? `${plan.base}. Sin IVA.` : p.precio === "Se cotiza" ? "Sin costo por cotizar." : "Un solo pago. Sin IVA.";
     cta.dataset.cotizar = plan ? plan.cotizar : COTIZAR[id];
     cta.textContent = plan ? "Quiero este plan" : "Me interesa";
-    cuerpo.innerHTML = plan ? htmlPlan(plan) : htmlPieza(p);
+    cuerpo.innerHTML = plan ? htmlPlan(plan) : id === "consultoria" ? htmlIA(p) : htmlPieza(p);
     cuerpo.scrollTop = 0;
     if (plan) { pinta(); recorrer(); }
+    if (id === "consultoria") pintaTarea(0);
   };
 
   const abrir = (id, desde) => {
@@ -317,6 +353,7 @@
   cta.addEventListener("click", e => { e.preventDefault(); origen = null; cerrar(); document.querySelector("#cotizar").scrollIntoView({ behavior: quieto ? "auto" : "smooth" }); });
   pestanas.addEventListener("click", e => { const b = e.target.closest("[data-plan]"); if (b && b.dataset.plan !== actual) { origen = document.querySelector(`#planes [data-detalle="${b.dataset.plan}"]`); poner(b.dataset.plan); } });
   cuerpo.addEventListener("click", e => {
+    const t = e.target.closest("[data-tarea]"); if (t) return pintaTarea(+t.dataset.tarea);
     const b = e.target.closest("[data-filtro],[data-semana],[data-dia]"); if (!b) return;
     parar();
     const f = b.dataset.filtro || null, s = +b.dataset.semana || 0, d = +b.dataset.dia || 0;

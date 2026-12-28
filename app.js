@@ -151,6 +151,34 @@
 
   const fino = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  // ── Currículum: años y puestos ───────────────────────────
+  // El mouse da una vista previa del año; el clic lo deja fijo. Cada puesto se abre al tocarlo.
+  const cv = document.querySelector("[data-cv]");
+  if (cv) {
+    const filas = [...cv.querySelectorAll(".cv-fila")], premios = [...cv.querySelectorAll(".cv-premios li")];
+    const botones = [...cv.querySelectorAll("[data-anio]")], aviso = cv.querySelector("[data-cv-aviso]");
+    const inicio = aviso.textContent; let fijo = 0;
+    const en = (el, y) => +el.dataset.ini < y + 1 && +el.dataset.fin > y;
+    const ver = y => {
+      cv.classList.toggle("con-anio", !!y);
+      [...filas, ...premios].forEach(f => f.classList.toggle("activo", !!y && en(f, y)));
+      botones.forEach(b => { b.classList.toggle("activo", +b.dataset.anio === y); b.setAttribute("aria-pressed", +b.dataset.anio === fijo); });
+      cv.style.setProperty("--y", y ? y - 2019 : 0);
+      aviso.innerHTML = y ? `<b>${y}</b> ${[...new Set(filas.filter(f => en(f, y)).map(f => f.dataset.corto.replace("Instituto ", "")))].join(", ")}` : inicio;
+    };
+    botones.forEach(b => {
+      const y = +b.dataset.anio;
+      b.addEventListener("click", () => { fijo = fijo === y ? 0 : y; ver(fijo); });
+      if (fino) b.addEventListener("pointerenter", () => ver(y));
+    });
+    if (fino) cv.querySelector(".cv-regla").addEventListener("pointerleave", () => ver(fijo));
+    const abrir = (f, si) => { f.classList.toggle("abierta", si); f.firstElementChild.setAttribute("aria-expanded", si); f.lastElementChild.inert = !si; };
+    filas.forEach((f, i) => {
+      abrir(f, i === 0);
+      f.firstElementChild.addEventListener("click", () => { const si = !f.classList.contains("abierta"); filas.forEach(o => abrir(o, o === f && si)); });
+    });
+  }
+
   // ── Planes y servicios: se inclinan hacia el mouse ───────
   // Misma fórmula que la foto del doctor en RhinoKlinic: 9° y 7° (en styles.css, v5) y suavidad .12.
   // La tarjeta bajo el mouse se mueve completa; las vecinas acompañan un poco.
@@ -226,7 +254,7 @@
 
   // ── Aparición suave al bajar ─────────────────────────────
   if (!quieto && "IntersectionObserver" in window) {
-    const bloques = document.querySelectorAll(".cabeza > :not(h2), .cabeza h2, .cierre h2, .servicio, .plan, .extras, .cupon, .por-pieza, .flujo, .beneficios > div, .ia-promesa, .caso, .tarjeta-p, .pasos, .sobre, .faq details, .cierre");
+    const bloques = document.querySelectorAll(".cabeza > :not(h2), .cabeza h2, .cierre h2, .servicio, .plan, .extras, .cupon, .por-pieza, .flujo, .beneficios > div, .ia-promesa, .caso, .tarjeta-p, .pasos, .cv, .redes, .faq details, .cierre");
     const io2 = new IntersectionObserver(entradas => {
       entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visto"); io2.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -6% 0px" });
